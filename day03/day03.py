@@ -25,7 +25,6 @@ def part2(grid):
 
     # pass in the top left corner, and the other 3 will be relative counterclockwise
     # slow but gets right answer.
-    # no overcounting possible - we only swing counterclockwise
 
     m, n = len(grid), len(grid[0])
 
