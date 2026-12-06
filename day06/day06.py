@@ -55,14 +55,14 @@ def part2(adj_list):
     grid[0][0] = cand
     seen.add(cand)
 
-    # now we continue each end picking from the sides
+    # Establish first row from 2 or 3 rank nodes first
     for j in range(1, n):
         nbr = grid[0][j-1]
         cand = adj_list[nbr] - seen - interior
         grid[0][j] = cand.pop()
         seen.add(grid[0][j])
 
-    # from here we can fill up the rest in standard order
+    # from here we can fill up the rest of grid row by row
     # we pick the intersection of the available neighbor candidates, should always be size 1
     locs = defaultdict(list)
 
