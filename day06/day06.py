@@ -41,12 +41,13 @@ def part2(adj_list):
         cnt[k] = len(lst)
     n = int(len(cnt) ** 0.5) # input is 41 x 41
     corners = [n for n, cnt in cnt.items() if cnt == 2]
-    # sides = {n for n, cnt in cnt.items() if cnt == 3}
-    # corners_sides = {n for n, cnt in cnt.items() if cnt == 3 or cnt == 2}
     interior = {n for n, cnt in cnt.items() if cnt == 4}
 
     # assemble candidate grid
-    # try reconstructing the periphery first, picking an arbitrary corner to repr top left
+    # try reconstructing row by row
+    # the idea here is to construct first row from only 2 and 3 rank candidates
+    # once a row is established,
+    # every subsequent row can then be constructed accordingly if we track all nodes we've taken
     grid = [[0 for _ in range(n)] for _ in range(n)]
     seen = set()
 
@@ -86,7 +87,6 @@ def part2(adj_list):
     # So (37, 52) is final
     # OK I had to stop here, correct solution, but half coded to get grid, the rest was hand coded
     # TODO: automate the rotations/flips, and automate the absolute to relative grid calculations after
-
 
     # for row in grid:
     #     print(row)
