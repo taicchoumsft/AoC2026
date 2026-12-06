@@ -51,7 +51,7 @@ def part2(adj_list):
     grid = [[0 for _ in range(n)] for _ in range(n)]
     seen = set()
 
-    cand = corners[3]
+    cand = corners[3] # this provided the solution, along with whatever cand.pop() picked for top left - this was found by hand
     grid[0][0] = cand
     seen.add(cand)
 
