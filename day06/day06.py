@@ -82,15 +82,9 @@ def part2(adj_list):
     # The light with ID 1 goes at coordinates 47,30. (0, 0)
     # The light with ID 2 goes at coordinates 29,59. (-18, +29) relative to ID1
     # The light with ID 3 goes at coordinates 56,35. (+9, +5)
-    # absolute grid is is (17, 26) for specific input, shift
-    # ID 1 is (27, 4) - relative to ID1, it's -10, + 22
-    # So (37, 52) is final
-    # OK I had to stop here, correct solution, but half coded to get grid, the rest was hand coded
+    # Hand calculated the rest after grid was found, properly rotated (hand tested the grid and relative positions)
+    # OK I had to stop here, correct solution, but half coded to get grid, the rest was hand calculated
     # TODO: automate the rotations/flips, and automate the absolute to relative grid calculations after
-
-    # for row in grid:
-    #     print(row)
-
 
 if __name__ == "__main__":
     data = [line.strip() for line in open("./input.txt", "r")]\
